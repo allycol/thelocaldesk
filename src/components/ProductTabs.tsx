@@ -9,7 +9,9 @@ import {
   type ProductCategory,
 } from '@/lib/products';
 
-const DEFAULT_CATEGORY: ProductCategory = 'flexible';
+// First one present on the page wins, so the tab falls back cleanly when there
+// are no summer products.
+const DEFAULT_CATEGORIES: ProductCategory[] = ['summer', 'flexible'];
 
 export function ProductTabs({ products, categories }: { products: Product[]; categories: ProductCategory[] }) {
   const router = useRouter();
@@ -18,7 +20,7 @@ export function ProductTabs({ products, categories }: { products: Product[]; cat
 
   const requested = searchParams.get('category');
   const activeCategory =
-    categories.find((c) => c === requested) ?? (categories.includes(DEFAULT_CATEGORY) ? DEFAULT_CATEGORY : categories[0]);
+    categories.find((c) => c === requested) ?? DEFAULT_CATEGORIES.find((c) => categories.includes(c)) ?? categories[0];
 
   function selectCategory(category: ProductCategory) {
     const params = new URLSearchParams(searchParams.toString());

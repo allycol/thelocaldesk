@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { HeroSlider } from '@/components/HeroSlider';
+import { PromoBurst } from '@/components/PromoBurst';
 import { CATEGORY_INFO, CATEGORY_LABELS, HOME_CATEGORY_ORDER, categoryHref, getProducts, productsByCategory } from '@/lib/products';
 
 // Products are managed in Stripe, not this codebase — fetch on every
@@ -15,17 +16,20 @@ export default async function HomePage() {
 
   return (
     <main className="hero">
-      <div className="container">
-        <h1>
-          A coworking space for <span className="accent">everyone</span>.
-        </h1>
-        <p>
-          A thoughtfully considered shared workspace: hot-desks, dedicated workstations &amp; collaboration
-          areas. Work, meet, create together.
-        </p>
-        <Link href="/coworking" className="hero-cta">
-          View pricing
-        </Link>
+      <div className="container hero-intro">
+        <div className="hero-copy">
+          <h1>
+            A coworking space for <span className="accent">everyone</span>.
+          </h1>
+          <p>
+            A thoughtfully considered shared workspace: hot-desks, dedicated workstations &amp; collaboration
+            areas. Work, meet, create together.
+          </p>
+          <Link href="/coworking" className="hero-cta">
+            View pricing
+          </Link>
+        </div>
+        {products.some((p) => p.category === 'summer') && <PromoBurst />}
       </div>
 
       <div className="home-banner">

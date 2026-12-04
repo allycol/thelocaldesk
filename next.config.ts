@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
     return [
       { source: '/pricing', destination: '/coworking', permanent: true },
       { source: '/space-features', destination: '/the-space', permanent: true },
+      // Campaign URL printed on adverts. Temporary (307) so browsers don't
+      // cache it — the destination can change when the campaign ends.
+      { source: '/summer', destination: '/coworking', permanent: false },
     ];
   },
 };

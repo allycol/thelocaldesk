@@ -86,8 +86,8 @@ and images are managed entirely in the Stripe Dashboard**, not hardcoded —
 `force-dynamic` gotcha above — on `/`, `/coworking`, `/virtual-office`, `/printing`, `/events`, and
 `/membership-agreement`), so there's no `plans.ts`-style price-ID file to
 keep in sync. Every product needs Product metadata `category` set to one of
-`full_time` / `flexible` / `daily` / `virtual` / `students` / `printing` /
-`events` (see `CATEGORY_ORDER` in products.ts, and "Site structure" below for
+`full_time` / `flexible` / `daily` / `virtual` / `students` / `summer` /
+`printing` / `events` (see `CATEGORY_ORDER` in products.ts, and "Site structure" below for
 which page each one appears on) — a product with a missing or unrecognised category is
 silently skipped from the site. Adding a 5th category needs a code change
 (that Set of valid values, `CATEGORY_LABELS`, `CATEGORY_INFO`); everything
@@ -188,12 +188,16 @@ doesn't fit beside the logo at tablet widths. The logo links home.
   `/the-space`: `ed-*`) with a link out to allycolquhoun.au; all copy is
   draft, and "Hi, I'm Ally" currently reuses the small homepage founder
   photo.
+- `/summer` is a campaign URL printed on adverts — a temporary (307)
+  redirect to `/coworking` in `next.config.ts` (query strings, e.g. UTMs,
+  are preserved). Don't remove it while the ads are in circulation.
 - Banner crops: `ServiceHero`'s `position` prop is a CSS `object-position`
   chosen per photo, because the banner is only 32:7 on desktop — re-check
   the crop whenever a hero photo is swapped.
 
-**Categories → pages:** `full_time`/`flexible`/`daily`/`students` on
-`/coworking` (tabs, `COWORKING_CATEGORY_ORDER`), `virtual` on
+**Categories → pages:** `summer`/`full_time`/`flexible`/`daily`/`students` on
+`/coworking` (tabs, `COWORKING_CATEGORY_ORDER`; `summer` is the first and
+default tab, and the tab only appears while summer products exist), `virtual` on
 `/virtual-office`, `printing` on `/printing`, `events` on `/events`.
 `CATEGORY_ORDER` (membership-agreement price table) deliberately excludes
 printing and events. Category copy/photos are edited in
@@ -222,6 +226,14 @@ Stripe's 50c minimum charge get a derived `minQuantity`.
 Printing is **free for members** (copy says so) — non-members pay per page.
 Not yet done: a print-file retention note in the Privacy Policy, and real
 testing of 10MB uploads through GoDaddy's proxy.
+
+### Homepage promo starburst
+
+`PromoBurst.tsx` (top right of the hero; first block above the H1 under
+700px). Copy and link are one `PROMO` block at the top of that file; colour
+is `--promo` in `globals.css`. It's only rendered while Stripe has `summer`
+products, and links to `/coworking?category=summer`. Retire a campaign by
+archiving its products (or setting `PROMO` to `null`).
 
 ### Analytics
 

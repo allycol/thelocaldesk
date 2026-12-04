@@ -1,7 +1,15 @@
 import type Stripe from 'stripe';
 import { stripe } from './stripe';
 
-export type ProductCategory = 'full_time' | 'flexible' | 'daily' | 'virtual' | 'students' | 'printing' | 'events';
+export type ProductCategory =
+  | 'full_time'
+  | 'flexible'
+  | 'daily'
+  | 'virtual'
+  | 'students'
+  | 'summer'
+  | 'printing'
+  | 'events';
 
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {
   full_time: 'Full time',
@@ -9,6 +17,7 @@ export const CATEGORY_LABELS: Record<ProductCategory, string> = {
   daily: 'Daily',
   virtual: 'Virtual',
   students: 'Students',
+  summer: 'Summer',
   printing: 'Printing',
   events: 'Events',
 };
@@ -37,6 +46,10 @@ export const CATEGORY_INFO: Record<ProductCategory, { description: string; image
     description: 'Affordable study passes for students and tutors — flexible hours, no long-term commitment.',
     image: null,
   },
+  summer: {
+    description: 'Seasonal passes for the summer months — two hours, half a day, a full day or a three-day multi-pass.',
+    image: null,
+  },
   printing: {
     description: 'Free for members. Everyone else pays per page, in colour or black and white.',
     image: null,
@@ -51,11 +64,16 @@ export const CATEGORY_INFO: Record<ProductCategory, { description: string; image
 // should reflect every membership/pass category. `printing` is deliberately
 // not here: per-page print jobs and venue hire aren't plans, and have their
 // own pages.
-export const CATEGORY_ORDER: ProductCategory[] = ['full_time', 'flexible', 'daily', 'virtual', 'students'];
+export const CATEGORY_ORDER: ProductCategory[] = ['full_time', 'flexible', 'daily', 'virtual', 'students', 'summer'];
 
-// /coworking's category tabs — everything except `virtual`, which has its
-// own page (/virtual-office) now that it's a separate service.
-export const COWORKING_CATEGORY_ORDER: ProductCategory[] = CATEGORY_ORDER.filter((c) => c !== 'virtual');
+// /coworking's category tabs, in display order. `summer` leads because it's
+// the current campaign (and the default tab — see ProductTabs); the page
+// drops it when there are no summer products. `virtual` isn't here — it has
+// its own page (/virtual-office) now that it's a separate service.
+export const COWORKING_CATEGORY_ORDER: ProductCategory[] = [
+  'summer',
+  ...CATEGORY_ORDER.filter((c) => c !== 'virtual' && c !== 'summer'),
+];
 
 // Homepage teaser grid only — deliberately a subset of CATEGORY_ORDER.
 // `students` is intentionally left off here for now (still deciding how/
@@ -98,6 +116,7 @@ export function isProductCategory(value: unknown): value is ProductCategory {
     value === 'daily' ||
     value === 'virtual' ||
     value === 'students' ||
+    value === 'summer' ||
     value === 'printing' ||
     value === 'events'
   );

@@ -17,6 +17,10 @@ export const dynamic = 'force-dynamic';
 
 export default async function CoworkingPage() {
   const products = await getProducts();
+  // The summer tab only exists while there are summer products to show.
+  const categories = COWORKING_CATEGORY_ORDER.filter(
+    (category) => category !== 'summer' || products.some((p) => p.category === 'summer'),
+  );
 
   return (
     <main className="service-page has-hero">
@@ -35,7 +39,7 @@ export default async function CoworkingPage() {
         </div>
 
         <Suspense>
-          <ProductTabs products={products} categories={COWORKING_CATEGORY_ORDER} />
+          <ProductTabs products={products} categories={categories} />
         </Suspense>
       </div>
     </main>
